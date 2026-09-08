@@ -8,6 +8,7 @@
 - 버전 전환과 기록: `docs/VERSIONING.md`
 - 에이전트 초기화 절차: `docs/INIT.md`
 - 하네스 구성: `docs/HARNESS.md`
+- 반대 벤더 적대적 검증: `docs/ADVERSARIAL-REVIEW.md`
 - 단계별 프롬프트 예제: `docs/PROMPTS.md`
 - 파일 본보기: `docs/templates/`
 
@@ -146,7 +147,7 @@ flowchart TD
     B3["초기화 확인<br/>사람 승인"]
     C1["Phase 구현<br/>에이전트"]
     C2["PROGRESS.md 기록"]
-    C3["검증 게이트<br/>hook → 리뷰어"]
+    C3["검증 게이트<br/>hook → 세션 내 리뷰어 → 반대 벤더"]
     C4["Phase 검증<br/>사람 승인"]
     R1["결과물 검토<br/>사람이 써본다"]
     R2["추가 개선 반영<br/>backlog 아님"]
@@ -183,6 +184,12 @@ flowchart TD
 
 `v0.1`(모드 A·C)은 `P0`에서 시작하고, `v0.2` 이후(모드 B)는 `E1`에서 시작한다.
 
+`C3`의 검증 게이트는 세 층이고 **순서가 있다.** hook이 기계 판정을 막고, 세션 내
+리뷰어가 완료 조건과 범위 초과를 보고, 마지막으로 **구현자와 다른 벤더의 모델**이
+깨러 온다. 앞의 둘이 잡을 것을 잡고 남은 것만 비싼 검토로 보낸다. 새 기능 구현과
+**리팩토링에는 반대 벤더 검증이 필수**이며, 절차는 `docs/ADVERSARIAL-REVIEW.md`에
+있다.
+
 ---
 
 ## 6. 문서와 수명
@@ -199,6 +206,8 @@ flowchart TD
 | `PROGRESS.md` | 진행 로그, 결과, **계획 외 개선 기록** | 버전 | 감 |
 | `CLAUDE.md` | 지켜야 할 제약. 매 세션 로드 | 프로젝트 전체 | 안 감 |
 | `.claude/` | 하네스 — rules · hooks · agents | 프로젝트 전체 | 안 감 |
+| `docs/ADVERSARIAL-REVIEW.md` | 반대 벤더 검증 절차 (가이드 사본) | 프로젝트 전체 | 안 감 |
+| `docs/reviews/A{n}.md` | 반대 벤더 검토 기록 | 버전 | 감 |
 
 `INTENT.md`와 버전 문서·`PROGRESS.md`는 `docs/current/`에 있다.
 `README.md`·`CLAUDE.md`·`.claude/`는 루트에 있다. **위치가 수명을 말한다.**
@@ -437,3 +446,4 @@ SSOT는 "지금 유효한 하나"만 의미가 있다. history에 복사하면 �
 | 1.0 | 최초 작성. `WORKFLOW-v1.0-ref.md`로 보존 |
 | 2.0 | 버전별 5종 스냅샷 구조로 재작성. README·BRIEF 역할 분리, history 저장 시점 확정 |
 | 3.0 | `INTENT.md`(SSOT) 신설, README를 외부 소개 문서로 재정의. 기획 단계·`refs/`·세 착수 모드(신규·참조 후 신규·새 버전) 추가. 문서 개수 비고정. 버전 번호는 사람이 정함(자동 규칙 제거). history 복사에서 INTENT 제외 |
+| 3.1 | 반대 벤더 적대적 검증을 검증 게이트에 편입 — 5절 `C3`, 6절 문서표. `docs/ADVERSARIAL-REVIEW.md` 신설 |

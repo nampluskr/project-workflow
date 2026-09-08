@@ -181,6 +181,12 @@ INTENT 정합성 — 어긋나는 곳 있나 (있으면 보고)
 | `.claude/hooks/` | `PreToolUse` — history·backlog 직접 편집 차단 |
 | `.claude/agents/` | 리뷰어 |
 | `.claude/settings.json` | hook 등록 |
+| `docs/ADVERSARIAL-REVIEW.md` | 가이드의 사본. 절차를 프로젝트 안에서 읽을 수 있게 둔다 |
+| `docs/reviews/` | 빈 폴더. Phase별 검토 기록 `A{n}.md`가 여기 쌓인다 |
+
+`docs/ADVERSARIAL-REVIEW.md`는 **가이드에서 복사한다.** 이것만은 프로젝트 안으로
+들어오는데, 검토가 구현 세션 밖의 별도 CLI에서 돌아가 가이드 경로를 못 보기 때문이다.
+복사본을 고치지 않는다 — 절차가 바뀌면 가이드를 고치고 다시 복사한다.
 
 `CLAUDE.md` 첫 줄:
 
@@ -224,6 +230,8 @@ project-workflow v0.2 기준으로 초기화됨 (2026-09-07)
 git           커밋 해시, 작업 트리 상태
 하네스        설치·점검 결과
 차단 증명     시도와 결과 (A·C만)
+적대적 검증   ADVERSARIAL-REVIEW.md 사본 위치, reviews/ 생성 여부,
+              PLAN이 지정한 필수 통과 Phase, 반대 벤더 CLI 사용 가능 여부
 BRIEF 대조    요약 (B만)
 다음          "Phase 1부터 진행하시겠습니까"
 ```
@@ -257,3 +265,4 @@ BRIEF 대조    요약 (B만)
 | --- | --- |
 | 1.0 | 최초 작성 |
 | 2.0 | 세 착수 모드(A 신규·C 참조 후 신규·B 새 버전). INTENT/refs 이동, current 교체 시 INTENT 보존. `DOC-SCHEMA` 절 번호 참조 갱신(9→10, 7→8). SPEC·backlog 선택 반영 |
+| 2.1 | 하네스 설치에 `docs/ADVERSARIAL-REVIEW.md` 사본과 `docs/reviews/` 추가 — 6절. 보고 항목에 적대적 검증 추가 — 8절 |
