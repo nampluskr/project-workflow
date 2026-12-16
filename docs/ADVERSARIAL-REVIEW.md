@@ -75,7 +75,7 @@
 
 | 구현 | 검토 |
 | --- | --- |
-| Claude Code | Codex `gpt-6-sol` |
+| Claude Code | Codex `gpt-6.1-sol` |
 | Codex | Claude `opus-5.5` |
 
 토큰 한도로 구현자가 Phase 중간에 바뀌면 **마지막 실질 구현자**를 기준으로 다시 정한다.
@@ -127,7 +127,7 @@ Phase로 진행하지 않고 사용자 판단을 요청한다.**
 ### Codex 검토 (Claude Code 구현 대상)
 
 ```
-codex.cmd exec --model gpt-6-sol --sandbox read-only --cd "<REPO>" "<PROMPT>"
+codex.cmd exec --model gpt-6.1-sol --sandbox read-only --cd "<REPO>" "<PROMPT>"
 ```
 
 ### Claude 검토 (Codex 구현 대상)
@@ -175,7 +175,7 @@ state that survives across calls. Assume the refactoring claims no behavior chan
 # A{n} — <프로젝트> Phase <n> 적대적 검증
 
 - 구현자: Claude Code | Codex
-- 검토 모델: gpt-6-sol | opus-5.5
+- 검토 모델: gpt-6.1-sol | opus-5.5
 - 대상 파일: ...
 - 관련 PLAN 조항: ...
 - 실행 회차: 1/3, 2/3, ... (각 회차: 일시, 소요 시간, 턴 수, 유효 여부, 사유)
@@ -220,3 +220,4 @@ state that survives across calls. Assume the refactoring claims no behavior chan
 | 1.1 | Codex 검토 모델을 `gpt-5.6-sol`에서 `gpt-6-sol`로 변경. 검토자 표, CLI 명령, 기록 양식을 갱신 |
 | 1.2 | 검토 대상별 실행 3회 한도를 유지하고 실행별 시간 30분·턴 3회 제한과 기록 항목을 추가 |
 | 1.3 | Claude 검토 모델을 `opus-5`에서 `opus-5.5`로 변경. 검토자 표, CLI 명령(`--model claude-opus-5-5`로 고정), 기록 양식을 갱신 |
+| 1.4 | Codex 검토 모델을 `gpt-6-sol`에서 `gpt-6.1-sol`로 변경. 검토자 표, CLI 명령, 기록 양식을 갱신 |
